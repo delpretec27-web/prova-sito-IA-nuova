@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Servizi professionali di consulenza aziendale per ottimizzare processi e aumentare la produttività">
+    <title>ProSoluzioni | Consulenza Aziendale Professionale</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --light-color: #f8fafc;
+            --dark-color: #0f172a;
+            --success-color: #10b981;
+            --gray-color: #64748b;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: #fbbf24;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links a:hover, 
+        .nav-links a:focus {
+            color: #fbbf24;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #fbbf24;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(37, 99, 235, 0.9), rgba(30, 64, 175, 0.9)), url('https://placehold.co/1200x600/1e3a8a/white?text=Professional+Service') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 5rem 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--success-color);
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            border: 2px solid var(--success-color);
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #0da271;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+        }
+
+        .cta-button.secondary {
+            background-color: transparent;
+            border-color: white;
+            color: white;
+            margin-left: 1rem;
+        }
+
+        .cta-button.secondary:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.75rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .description {
+            background-color: white;
+        }
+
+        .description-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .description-text {
+            flex: 1;
+        }
+
+        .description-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .description-text p {
+            margin-bottom: 1.5rem;
+            color: var(--gray-color);
+        }
+
+        .description-image {
+            flex: 1;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            height: 350px;
+            background: linear-gradient(45deg, #3b82f6, #60a5fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .benefits {
+            background-color: #f1f5f9;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .benefit-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .contact {
+            background: linear-gradient(135deg, var(--secondary-color), var(--dark-color));
+            color: white;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 150px;
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .contact-item p {
+            font-size: 1.1rem;
+        }
+
+        .contact-cta {
+            margin-top: 2rem;
+        }
+
+        .contact-cta .cta-button {
+            background-color: white;
+            color: var(--primary-color);
+            border-color: white;
+        }
+
+        .contact-cta .cta-button:hover {
+            background-color: #f1f5f9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 1.8rem 0;
+            font-size: 0.95rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            .nav-links li {
+                margin: 0.5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.15rem;
+            }
+            
+            .description-content {
+                flex-direction: column;
+            }
+            
+            .description-image {
+                width: 100%;
+                height: 300px;
+            }
+            
+            .cta-button {
+                display: block;
+                width: 100%;
+                margin: 1rem 0;
+            }
+            
+            .cta-button.secondary {
+                margin-left: 0;
+            }
+            
+            section {
+                padding: 2.5rem 0;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Accessibility Enhancements */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+        
+        @media (prefers-contrast: high) {
+            :root {
+                --box-shadow: none;
+            }
+            
+            .benefit-card,
+            .description-image {
+                border: 2px solid currentColor;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Pro<span>Soluzioni</span></div>
+                <ul class="nav-links">
+                    <li><a href="#descrizione">Servizio</a></li>
+                    <li><a href="#benefici">Benefici</a></li>
+                    <li><a href="#contatti">Contatti</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Soluzioni Professionali per il Tuo Successo Aziendale</h1>
+            <p>Consulenza esperta e servizi su misura per ottimizzare i tuoi processi, aumentare la produttività e raggiungere i tuoi obiettivi di business.</p>
+            <a href="#contatti" class="cta-button">Richiedi una Consulenza Gratuita</a>
+            <a href="#benefici" class="cta-button secondary">Scopri i Benefici</a>
+        </div>
+    </section>
+
+    <section class="description" id="descrizione">
+        <div class="container">
+            <div class="section-title">
+                <h2>Il Nostro Servizio</h2>
+            </div>
+            <div class="description-content">
+                <div class="description-text">
+                    <h3>Consulenza Aziendale di Eccellenza</h3>
+                    <p>Offriamo un servizio completo di consulenza aziendale pensato per piccole e medie imprese che desiderano crescere in modo sostenibile e competitivo nel mercato attuale. La nostra metodologia si basa su un'analisi approfondita delle tue esigenze specifiche, seguita da una pianificazione strategica personalizzata e un'implementazione guidata da esperti del settore.</p>
+                    <p>Ogni progetto viene gestito con attenzione ai dettagli e con un approccio orientato ai risultati misurabili. Lavoriamo a stretto contatto con il tuo team per garantire una transizione fluida e un'adozione efficace delle nuove strategie, assicurando il massimo ritorno sull'investimento.</p>
+                    <p>La nostra esperienza pluriennale in diversi settori ci permette di portare soluzioni innovative e best practice consolidate, adattandole perfettamente al contesto unico della tua azienda.</p>
+                </div>
+                <div class="description-image">
+                    Team di Esperti al Lavoro
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits" id="benefici">
+        <div class="container">
+            <div class="section-title">
+                <h2>Benefici per il Cliente</h2>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">⏱️</div>
+                    <h3>Risparmio di Tempo</h3>
+                    <p>Ottimizziamo i tuoi processi aziendali per ridurre i tempi morti e aumentare l'efficienza operativa, permettendoti di concentrarti sulle attività strategiche.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📈</div>
+                    <h3>Crescita Misurabile</h3>
+                    <p>Implementiamo strategie basate su dati concreti che portano a una crescita tangibile del fatturato e della quota di mercato nel medio e lungo termine.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💡</div>
+                    <h3>Innovazione Continua</h3>
+                    <p>Portiamo nella tua azienda metodologie innovative e tecnologie all'avanguardia per mantenerti competitivo in un mercato in costante evoluzione.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🤝</div>
+                    <h3>Supporto Personalizzato</h3>
+                    <p>Ricevi assistenza dedicata da un team di esperti che comprende le tue sfide uniche e ti guida in ogni fase del percorso di crescita.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contatti">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contattaci Oggi</h2>
+            </div>
+            <div class="contact-content">
+                <p>Pronto a trasformare la tua azienda? Il nostro team di esperti è pronto ad aiutarti a raggiungere i tuoi obiettivi. Richiedi oggi stesso una consulenza gratuita e personalizzata.</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <p>info@prosoluzioni.it</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <p>+39 02 8732 9145</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🏢</div>
+                        <p>Milano, Italia</p>
+                    </div>
+                </div>
+                
+                <div class="contact-cta">
+                    <a href="mailto:info@prosoluzioni.it?subject=Richiesta%20Consulenza%20Gratuita" class="cta-button">Invia una Email Ora</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 ProSoluzioni. Tutti i diritti riservati. | Via dell'Innovazione 123, 20121 Milano</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">Sito web realizzato per presentare servizi professionali di consulenza aziendale</p>
+        </div>
+    </footer>
+</body>
+</html>
+
